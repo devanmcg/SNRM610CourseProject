@@ -4,18 +4,18 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Week 1 Adopt-a-Landscape | SNRM 610 Course Project</title>
-  <meta name="description" content="Week 1 Adopt-a-Landscape | SNRM 610 Course Project" />
+  <title>Week 1 Adopt-a-Landscape | Course Project Handbook</title>
+  <meta name="description" content="Week 1 Adopt-a-Landscape | Course Project Handbook" />
   <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="Week 1 Adopt-a-Landscape | SNRM 610 Course Project" />
+  <meta property="og:title" content="Week 1 Adopt-a-Landscape | Course Project Handbook" />
   <meta property="og:type" content="book" />
   
   
   
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Week 1 Adopt-a-Landscape | SNRM 610 Course Project" />
+  <meta name="twitter:title" content="Week 1 Adopt-a-Landscape | Course Project Handbook" />
   
   
   
@@ -250,7 +250,7 @@ div.csl-indent {
       <div class="body-inner">
         <div class="book-header" role="navigation">
           <h1>
-            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">SNRM 610 Course Project</a>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Course Project Handbook</a>
           </h1>
         </div>
 
@@ -280,7 +280,7 @@ While you are free to focus on anywhere in the world, you will have to find your
 Unless you are experienced in finding and working with geospatial data, you are strongly advised to select a landscape in a CONUS state.</li>
 </ul>
 <p>The main priority is to select an <em>interesting landscape</em>—in this case, one that has a diversity of land ownership and/or land uses, ideally with a variety of conservation-focused land, whether parks, wildlife management areas, or any other public land.
-Figure <a href="AaL.html#fig:ThreeLandscapes">1.1</a> offers some examples of ‘boring’ and ‘interesting’ landscapes in terms of the course project.</p>
+Figure <a href="AaL.html#fig:ThreeLandscapes">1.1</a> offers some examples of “boring” and “interesting” landscapes in terms of the course project.</p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:ThreeLandscapes"></span>
 <img src="figures/ThreeLandscapes.png" alt="Three Midwestern landscapes with variable potential for analysis in the course project. Buffalo Center, Iowa, is almost entirely surrounded by cropland and isn't a good example of patchines or heterogeneity. The area around Forest City, Iowa, has some patches of green in the croploand matrix. The area northeast of Bemidji, Minnesota, appears to have a mosaic of land ownership." width="65%" />
 <p class="caption">
@@ -389,20 +389,22 @@ Let’s re-project:</p>
 To clean it up a bit, convert meters to kilometers:</p>
 <div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="AaL.html#cb17-1" tabindex="-1"></a>ew <span class="ot">=</span> bb[<span class="dv">4</span>] <span class="sc">-</span> bb[<span class="dv">2</span>]</span>
 <span id="cb17-2"><a href="AaL.html#cb17-2" tabindex="-1"></a>ns <span class="ot">=</span> bb[<span class="dv">3</span>] <span class="sc">-</span> bb[<span class="dv">1</span>]</span>
-<span id="cb17-3"><a href="AaL.html#cb17-3" tabindex="-1"></a><span class="fu">tibble</span>(<span class="st">`</span><span class="at">East-West</span><span class="st">`</span> <span class="ot">=</span> ew<span class="sc">*</span><span class="fl">0.001</span>, <span class="co"># arithmetic for m to km</span></span>
-<span id="cb17-4"><a href="AaL.html#cb17-4" tabindex="-1"></a>       <span class="st">`</span><span class="at">North-South</span><span class="st">`</span> <span class="ot">=</span> ns<span class="sc">*</span><span class="fl">0.001</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb17-5"><a href="AaL.html#cb17-5" tabindex="-1"></a>  <span class="fu">round</span>(<span class="dv">1</span>) </span></code></pre></div>
+<span id="cb17-3"><a href="AaL.html#cb17-3" tabindex="-1"></a><span class="co"># use tibble to create a tidy table from scratch</span></span>
+<span id="cb17-4"><a href="AaL.html#cb17-4" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">EastWest =</span> ew<span class="sc">*</span><span class="fl">0.001</span>, <span class="co"># arithmetic for m to km</span></span>
+<span id="cb17-5"><a href="AaL.html#cb17-5" tabindex="-1"></a>       <span class="at">NorthSouth =</span> ns<span class="sc">*</span><span class="fl">0.001</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb17-6"><a href="AaL.html#cb17-6" tabindex="-1"></a>  <span class="fu">round</span>(<span class="dv">1</span>) </span></code></pre></div>
 <pre><code>## # A tibble: 1 × 2
-##   `East-West` `North-South`
-##         &lt;dbl&gt;         &lt;dbl&gt;
-## 1          10            10</code></pre>
+##   EastWest NorthSouth
+##      &lt;dbl&gt;      &lt;dbl&gt;
+## 1       10         10</code></pre>
 <p>One can build a neat little table that contains all of this information:</p>
-<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="AaL.html#cb19-1" tabindex="-1"></a><span class="fu">tibble</span>(<span class="st">`</span><span class="at">Centroid (deg Long Lat) </span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(cent[<span class="dv">1</span>], <span class="st">&#39;, &#39;</span>, cent[<span class="dv">2</span>]), </span>
-<span id="cb19-2"><a href="AaL.html#cb19-2" tabindex="-1"></a>       <span class="st">`</span><span class="at">Area (Sq Km)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">as.numeric</span>(SqKm <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">1</span>)), </span>
-<span id="cb19-3"><a href="AaL.html#cb19-3" tabindex="-1"></a>       <span class="st">`</span><span class="at">East-West (km)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(ew<span class="sc">*</span><span class="fl">0.001</span>, <span class="dv">1</span>), </span>
-<span id="cb19-4"><a href="AaL.html#cb19-4" tabindex="-1"></a>       <span class="st">`</span><span class="at">North-South (km)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(ns<span class="sc">*</span><span class="fl">0.001</span>, <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb19-5"><a href="AaL.html#cb19-5" tabindex="-1"></a>  <span class="fu">t</span>() <span class="sc">%&gt;%</span> <span class="co"># transpose (flip) columns to rows</span></span>
-<span id="cb19-6"><a href="AaL.html#cb19-6" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="AaL.html#cb19-1" tabindex="-1"></a><span class="co"># Enclose a column name with ` ` to include spaces and characters like ( )</span></span>
+<span id="cb19-2"><a href="AaL.html#cb19-2" tabindex="-1"></a><span class="fu">tibble</span>(<span class="st">`</span><span class="at">Centroid (deg Long Lat) </span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(cent[<span class="dv">1</span>], <span class="st">&#39;, &#39;</span>, cent[<span class="dv">2</span>]), </span>
+<span id="cb19-3"><a href="AaL.html#cb19-3" tabindex="-1"></a>       <span class="st">`</span><span class="at">Area (Sq Km)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">as.numeric</span>(SqKm <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">1</span>)), </span>
+<span id="cb19-4"><a href="AaL.html#cb19-4" tabindex="-1"></a>       <span class="st">`</span><span class="at">East-West (km)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(ew<span class="sc">*</span><span class="fl">0.001</span>, <span class="dv">1</span>), </span>
+<span id="cb19-5"><a href="AaL.html#cb19-5" tabindex="-1"></a>       <span class="st">`</span><span class="at">North-South (km)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(ns<span class="sc">*</span><span class="fl">0.001</span>, <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb19-6"><a href="AaL.html#cb19-6" tabindex="-1"></a>  <span class="fu">t</span>() <span class="sc">%&gt;%</span> <span class="co"># transpose (flip) columns to rows</span></span>
+<span id="cb19-7"><a href="AaL.html#cb19-7" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
 <table>
 <caption><span id="tab:unnamed-chunk-9">Table 1.1: </span>Basic descriptive statistics of the AOI.</caption>
 <tbody>
@@ -558,7 +560,7 @@ If this is the case, consider increasing the spatial extent, scooting your AOI a
 <div class="footnotes">
 <hr />
 <ol start="1">
-<li id="fn1"><p>Note: <em>OpenStreetMap</em> requires Java to be installed on your machine. If you don’t have Java installed, you’ll get an error such as “<code>error: JAVA_HOME cannot be determined from the Registry</code>”. If you get such an error, go install Jave from <a href="https://java.com/en/download/manual.jsp">https://java.com/en/download/manual.jsp</a> and come back.<a href="AaL.html#fnref1" class="footnote-back">↩︎</a></p></li>
+<li id="fn1"><p><em>OpenStreetMap</em> requires Java to be installed on your machine. If you don’t have Java installed, you’ll get an error such as “<code>error: JAVA_HOME cannot be determined from the Registry</code>”. If you get such an error, go install Jave from <a href="https://java.com/en/download/manual.jsp">https://java.com/en/download/manual.jsp</a> and come back.<a href="AaL.html#fnref1" class="footnote-back">↩︎</a></p></li>
 </ol>
 </div>
             </section>

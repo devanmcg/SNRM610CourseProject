@@ -1,6 +1,9 @@
 # Vector data: Protected lands ownership {#VecDat}
 
-To better understand what types of natural areas are in your landscape, you will retrieve vector data from the US Geological Survey's Protectd Areas Database of the United States, or [PAD-US](https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview), ``America's official national inventory of U.S. terrestrial and marine protected areas that are dedicated to the preservation of biological diversity and to other natural, recreation and cultural uses.''
+To better understand what types of natural areas are in your landscape, you will retrieve vector data from the US Geological Survey's Protectd Areas Database of the United States, or [PAD-US](https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview):
+
+> America's official national inventory of U.S. terrestrial and marine protected areas that are dedicated to the preservation of biological diversity and to other natural, recreation and cultural uses.
+
 Protected areas include those owned and managed by governments---Federal, state, and local---as well as several owned by non-governmental organizations. 
 Lots more information about PAD-US, including links to the  definitions of various entries and their criteria, [is here](https://www.usgs.gov/programs/gap-analysis-project/science/protected-areas-resources).
 
@@ -15,16 +18,22 @@ Lots more information about PAD-US, including links to the  definitions of vario
 
 ```{r wk2_loading, echo=FALSE}
   pacman::p_load(tidyverse, sf)
-  aoi_sf <- st_read('./data/CourseProject.gpkg', 'AOI')
-  padus_sf <- st_read('./data/CourseProject.gpkg', 'padus0') 
+  options(dplyr.summarise.inform = FALSE)
+  aoi_sf <- st_read('./data/CourseProject.gpkg', 'AOI', quiet = T)
+  padus_sf <- st_read('./data/CourseProject.gpkg', 'padus0', quiet = T) 
+  # tigris data
+  ua5k_sf <- st_read('./data/CourseProject.gpkg', 'ua5k')
+  ua10k_sf <- st_read('./data/CourseProject.gpkg', 'ua10k')
+  places_sf2 <- st_read('./data/CourseProject.gpkg', 'places')
+  schools_sf2 <- st_read('./data/CourseProject.gpkg', 'schools')
 ```
 
 ```{r eval = FALSE}
-# PADUS data are returned as a list
+# FedData::get_padus returns PADUS data as a list to accommodate request for >1 layer
   padus_list <- FedData::get_padus(
                   template = aoi_sf,
-                  label = "Unity",
-                  layer = "Manager_Name")   
+                  label = "Unity",         # unique to example. A value is required.
+                  layer = "Manager_Name")  # most relevant layer, also the default
 # Convert list format to sf object
   padus_mn <- padus_list$Manager_Name 
 # Wrangle PADUS data    
@@ -43,12 +52,14 @@ Lots more information about PAD-US, including links to the  definitions of vario
              Name = Unit_Nm)       # Name of the tract
 ```
 
-```{r}    
+Sneak a peak at what the PAD-US data look like: 
+
+```{r tab.cap="First 10 rows of the PADUS data for landscape around Unity."}    
 padus_sf %>%
   tibble() %>%
   select(-geom) %>%
   slice(1:10) %>%
-  knitr::kable(caption="First 10 rows of the PADUS data for landscape around Unity.", booktabs = TRUE)
+    knitr::kable()
 ```
  
  To save the PAD-US data for your landscape, write it as a layer to `CourseProject.gpkg`:   
@@ -91,20 +102,25 @@ padus_sf %>%
   select(OwnerType, Owner) %>% # focus on these columns
   lapply(unique) # lapply: applies function across all columns
 ```
+
 One can consult the [PAD-US Data Dictionary](https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/PADUS_Standard_Tables_1.xlsx) to interpret the ownership codes. 
 Around Unity, the protected areas in PAD-US are owned by non-governmental organizations (NGO), local government entities (DIST), state government (STAT), and private (PVT) and unknown (UNK) owners. 
-For DIST, the data dictionary says ``Regional Agency Special Districts (DIST)' include limited purpose governmental units that exist separately from local governments such as county or municipal (e.g. some Regional Parks, Greenbelts, Water Management Areas).''
-  
-One can also see that there are four main owners. 
+For DIST, the data dictionary says "Regional Agency Special Districts (DIST) include limited purpose governmental units that exist separately from local governments such as county or municipal (e.g. some Regional Parks, Greenbelts, Water Management Areas)."
+
+> **Be aware!** This is a case of script written specifically for the example. 
+> It is highly unlikely that your landscape has NGOs called the Royal River Trust or towns named Pownal. 
+> *Copy-paste these chunks for your own landscape analysis with caution.* 
+
+One can also see that there are four main owners in this landscape. 
 While one can probably guess from this list which owners fall under each ownership type, one can find out for sure: 
 
-```{r}
+```{r tab.cap="Landowners around Unity Environmental University identified in the PAD-US dataset by ownership type."}
 padus_sf %>%
   tibble() %>%
   select(-Ha, -geom, -Name) %>%
   group_by(OwnerType) %>%
   unique() %>%
-  knitr::kable(caption="Landowners around Unity Environmental University identified in the PAD-US dataset by ownership type.", booktabs = TRUE) 
+    knitr::kable( ) 
 ```
 
 The NGO is the Royal River Conservation Trust, and there are two state entities that own land around Unity: the Maine Bureau of Parks and Lands, and the University of Maine System. 
@@ -113,13 +129,13 @@ The local government entity, Maine Minor Civil Division, sounds vague.
 It turns out *minor civil divisions* are designations from the [US Census Bureau](https://www.census.gov/programs-surveys/popest/guidance-geographies/terms-and-definitions.html). 
 Let's query the data and see what this refers to, specifically, in the landscape around Unity:
 
-```{r LocalTracts}
+```{r LocalTracts, tab.cap="Local government-owned tracts ranked by area."}
 padus_sf %>%
   tibble() %>%
   filter(OwnerType == 'DIST') %>%
   select(-geom, -OwnerType)  %>%
   arrange(desc(Ha)) %>%
-  knitr::kable(caption="Local government-owned tracts ranked by area.", booktabs = TRUE)
+   knitr::kable( )
 ```
 
 There are seven tracts in the landscape. 
@@ -127,11 +143,12 @@ Three of them are owned by the town of Pownal and appear similarly named, althou
 Let's see how these tracts are related spatially: 
 
 ```{r PownalTractsMap}
+# NOTE: Filtering by a place name is unique to the dataset
 padus_sf %>%
   filter(str_detect(Name, 'Pownal')) %>% # filter any name with Pownal
   ggplot() + theme_bw() +
    geom_sf(fill = 'lightgreen') +
-  geom_sf(data = aoi_sf, fill = NA) 
+   geom_sf(data = aoi_sf, fill = NA) 
 ```
 
 The map shows two tracts on the east side of the landscape. 
@@ -139,6 +156,7 @@ But the dataset lists three tracts.
 Force a plot by the names given in the data:
 
 ```{r}
+# NOTE: AGAIN--Filtering by a place name is unique to the dataset
 padus_sf %>%
   filter(str_detect(Name, 'Pownal')) %>% # filter any name with Pownal
   mutate(Name = str_remove(Name, 'Pownal Municipal')) %>% # shorten label for clarity
@@ -152,6 +170,7 @@ So as to not overestimate the area in the landscape owned by municipalities, it 
 (There are several GIS tools to combine or join features that have overlapping geometries, but reviewing them all here is beyond the scope of this exercise.) 
 
 ```{r}
+# No longer pointing out that filtering by a place name is unique to the dataset
 padus_sf <- filter(padus_sf, !str_detect(Name, 'Allen Road'))
 # Confirm the removal of the Allen Road feature
   padus_sf %>%
@@ -180,15 +199,15 @@ padus_sf %>%
 
 The large tract called Bradley - Pineland Corridor is repeated under Pisgah Hill Preserve (Fig. \@ref(fig:RRCT)). 
 Why is this problematic?
-It articifically inflates the amount of land that appears to be owned by the Royal River Conservation Trust (Table \@ref(tab:ExtraTract)). 
+It artificially inflates the amount of land that appears to be owned by the Royal River Conservation Trust (Table \@ref(tab:ExtraTract)). 
 
-```{r ExtraTract, echo=FALSE}
+```{r ExtraTract, echo=FALSE, tab.cap='Effect of removing a redundant tract on the calculation of total area owned by the Royal River Conservation Trust.'}
 bind_rows(
   padus_sf %>%
     tibble() %>%
     select(Name, Ha) %>%
     filter(Name == 'Bradley - Pineland Corridor' |
-             str_detect(Name, 'Pisgah Hill')) %>%
+           str_detect(Name, 'Pisgah Hill')) %>%
     summarize(Tracts = n(), 
               `Total area (ha)` = sum(Ha)), 
   padus_sf %>%
@@ -198,7 +217,7 @@ bind_rows(
     summarize(Tracts = n(), 
               `Total area (ha)` = sum(Ha)) 
 ) %>%
-  knitr::kable(caption='Effect of removing a redundant tract on the calculation of total area owned by the Royal River Conservation Trust.', booktabs = TRUE, longtable = TRUE) 
+  knitr::kable(booktabs = TRUE, longtable = TRUE) 
 ```
 
 So let's remove that repeated feature, as we did above: 
@@ -209,12 +228,12 @@ So let's remove that repeated feature, as we did above:
 
 Meanwhile, tracts with "Pisgah Hill" in the name also seem to be kind of a mess (Table \@ref(tab:PGH)):
 
-```{r PGH}
+```{r PGH, tab.cap="Different ownership information related to Pisgah Hill."}
 padus_sf %>%
   tibble() %>%
     select(Owner, Name, Ha) %>%
     filter(str_detect(Name, 'Pisgah Hill')) %>%
-   knitr::kable(caption = "Different ownership information related to Pisgah Hill.", booktabs = TRUE, longtable = TRUE)
+      knitr::kable()
 ```
 
 For those identified as being owned by the Royal River Conservation Trust, a reasonable explanation is that the Trust acquired land for the Pisgah Hill Preserve at different times and/or from different owners. 
@@ -235,18 +254,18 @@ Now there is a single entry for all tracts in the 143.6-ha Pisgah Hill Preserve 
 ```{r dissolvedPGH, fig.cap="The Pisgah Hill Preserve as a single multipolygon feature following data clean-up and dissolve."}
 padus_sf %>%
       filter(Owner == 'Royal River Conservation Trust',
-          str_detect(Name, 'Pisgah Hill Preserve')) %>%
+             str_detect(Name, 'Pisgah Hill Preserve')) %>%
   mutate(Name = str_extract(Name, "Pisgah Hill Preserve")) %>%
   group_by(Name) %>%
   summarize(Ha = sum(Ha)) %>%  
   ggplot() + theme_bw() +
-  geom_sf(fill = 'lightgreen') +
-  geom_sf_text(aes(label = Ha)) + 
-  facet_wrap(~Name)
+    geom_sf(fill = 'lightgreen') +
+    geom_sf_text(aes(label = Ha)) + 
+    facet_wrap(~Name)
 ```
 
 Finally, there are two features associated with Pisgah Hill but are identified as being privately-owned. 
-While it might be tempting to assume the 8-ha ``Pisgah Hill Project'' is actually part of the Pisgah Hill Preserve and has just been entered incorrectly into the PAD-US, without more local information, we cannot make this assumption and should leave the tract as it is. 
+While it might be tempting to assume the 8-ha "Pisgah Hill Project" is actually part of the Pisgah Hill Preserve and has just been entered incorrectly into the PAD-US, without more local information, we cannot make this assumption and should leave the tract as it is. 
 (We'll ignore the very tiny, 0 ha feature.)
 
 The nature and number of necessary data cleaning steps will vary by landscape.
@@ -257,7 +276,7 @@ It is your responsibility to make an honest effort to identify and resolve suspi
 Once the local PAD-US data have been cleaned up as well as possible, one can generate summary tables on land ownership. 
 While the specific summaries to be generated depend on one's interest, here are a few basic ones that can be generated for any PAD-US data. 
 
-```{r type}
+```{r type, tab.cap="Total land area owned by four classes of ownership around Unity Environmental University. Source: PAD-US"}
 # Update ownership types for clarity in the report
   padus_sf <- mutate(padus_sf, 
                        OwnerType = case_when(
@@ -272,16 +291,16 @@ While the specific summaries to be generated depend on one's interest, here are 
   padus_sf %>%
     tibble() %>%
     group_by(OwnerType) %>%
-    summarize(`Total area (Ha)` = sum(Ha)) %>%
+    summarize(`Total area (Ha)` = sum(Ha) ) %>%
     mutate(`% of landscape` = round((`Total area (Ha)` / aoi_ha)*100, 0) ) %>%
     arrange(desc(`Total area (Ha)`)) %>%
-    knitr::kable(caption="Total land area owned by four classes of ownership around Unity Environmental University. Source: PAD-US", booktabs = TRUE, longtable=TRUE)
+      knitr::kable( )
 ```
 
 From this one can see that the state government of Maine is the largest landowner of protected areas in this landscape, with 9% of the landscape. 
 A similar proportion of the landscape are protected areas identified as private ownership. 
 
-```{r owners}
+```{r owners, tab.cap="Total land area owned by the four entities identified in PAD-US around Unity Environmental University."}
 # Summarize as total area by specific owner
   padus_sf %>%
     tibble() %>%
@@ -289,7 +308,7 @@ A similar proportion of the landscape are protected areas identified as private 
     summarize(`Total area (Ha)` = sum(Ha)) %>%
     mutate(`% of landscape` = round((`Total area (Ha)` / aoi_ha)*100, 0) ) %>%
     arrange(desc(`Total area (Ha)`)) %>%
-    knitr::kable(caption="Total land area owned by the four entities identified in PAD-US around Unity Environmental University.", booktabs = TRUE, longtable=TRUE)
+      knitr::kable( )
 ```
 
 Grouping by Owner prior to summarization shows that most of that state land is assigned to the Maine Bureau of Parks and Lands. 
@@ -319,3 +338,156 @@ st_write(padus_sf, './CourseProject.gpkg', 'padus', append = FALSE)
 ```{r UMaineProperty, eval = TRUE, echo=FALSE, out.width="68%", fig.cap="According to PAD-US, a 2.5 ha corner (yellow triangle) on the edge of the AOI (horizontal purple line) is part of a larger forested tract owned by the University of Maine Foundation."}
 knitr::include_graphics('./figures/UMaineProperty.png')
 ```
+
+## Fetch US Census Bureau data
+
+Even natural areas-heavy landscapes can include urban areas (towns or cities) and these entities can be potential Interested and Affected Parties that ought to be considered. 
+While it is possible your landscape does not have any urban areas to consider, it is worth taking a look. 
+This script demonstrates how to query US Census Bureau data for your AOI. 
+
+The *tigris* package provides easy funcations to import a variety of US Census Bureau geographical datasets---essentially the boundaries of administrative divisions relevant to the US Census---into your **R** environment.
+We'll focus on three here: 
+
+```{r, eval = FALSE}
+pacman::p_load(tigris)
+
+  urban_areas()
+  places()
+  school_districts()
+```
+
+Two ways *tigris* functions can work include:
+
+* Retrieve specific information for the AOI defined in a function
+* Retrieve information for a specified state or county that can be cropped to an AOI
+
+The `urban_areas` function takes the AOI, which must have the same CRS as *tigris*: 
+
+```{r echo=FALSE}
+aoi_sf2 <-
+  aoi_sf %>%
+  st_transform(4269)
+
+aoi10k_sf2 <-
+  aoi_sf2 %>%
+  st_buffer(10000)
+```
+
+
+```{r eval = FALSE}
+aoi_sf2 <-
+  aoi_sf %>%
+  st_transform(4269)
+
+ua_sf2 <- urban_areas(filter_by = aoi_sf2)
+ua_sf2
+```
+
+```{r echo = FALSE}
+aoi_sf2 <-
+  aoi_sf %>%
+  st_transform(4269)
+ ua5k_sf
+```
+
+Unfortunately for the purpose of this demonstration, there are no features classified as "urban areas" by the US Census Bureau (basically, a population center $\geq$ 2,500 persons) in the landscape around Unity Environmental University. 
+You might also find this to be the case, and that is fine; you can simply report that no urban areas were identified. 
+
+To press on with the demonstration, however, one can increase the extent of the AOI to try and capture peripheral urban areas: 
+
+```{r eval = FALSE}
+aoi10k_sf2 <-
+  aoi_sf %>%
+  st_buffer(10000) %>% # Add 10k (6 miles) to the existing AOI 
+  st_transform(4269) # convert to CRS of tigris data
+
+ua10k_sf2 <- urban_areas(filter_by = aoi10k_sf2)
+ua10k_sf2 %>%
+  select(NAME10)
+```
+
+```{r echo = FALSE}
+ ua10k_sf %>%
+  select(NAME10)
+```
+
+The buffer reached out far enough to snag a bit of both Lewiston and Portland, Maine:
+
+```{r eval = FALSE}
+ggplot() + theme_void(14) +
+  geom_sf(data = ua10k_sf2, fill = 'lightblue', color = 'darkblue') + 
+  geom_sf(data = aoi_sf2, fill = NA, color = 'darkred') +
+  geom_sf(data = aoi10k_sf2, fill = NA, color = 'darkgreen') +
+  geom_sf_text(data = ua10k_sf2, aes(label = NAME10))
+```
+
+```{r echo = FALSE, message=FALSE, fig.cap="Original AOI in darkred, 10k buffered AOI in green, with two urban areas."}
+ggplot() + theme_void(14) +
+  geom_sf(data = ua10k_sf, fill = 'lightblue', color = 'darkblue') + 
+  geom_sf(data = aoi_sf2, fill = NA, color = 'darkred', lwd =1) +
+  geom_sf(data = aoi10k_sf2, fill = NA, color = 'darkgreen', lwd =1) +
+  geom_sf_text(data = ua10k_sf, aes(label = NAME10)) +
+  coord_sf(crs = 3857 )
+```
+
+Again, it is OK to not have urban areas in your landscape. 
+In fact, too much urban space is likely to make it less interesting from a landscape ecology standpoint. 
+But we should make every effort we can to identify potential IAPs. 
+Let's try one more *tigris* function, `places`, that isn't bound to the strict US Census Bureau definition of "urban areas". 
+
+`places` follows the second protocol described above: It downloads a dataset for a given administrative unit---a state, or a county within a state, etc---and must be cropped to focus on the AOI. 
+For the purposes of the example, we pull down the dataset for Maine:
+
+```{r eval=FALSE}
+me_pl <- places(state = 'ME') 
+places_sf2 <- 
+  me_pl %>%
+      st_crop(aoi_sf2)
+places_sf2 %>%
+  select(NAME)
+```
+
+```{r echo = FALSE}
+places_sf2 %>%
+  select(NAME)
+```
+
+The `places` function managed to snag a tiny corner of a nearby town called Gray; this place is too small to qualify as proper urban area: 
+
+```{r echo = FALSE, message=FALSE, fig.cap="A tiny sliver of Gray, ME falls within the original AOI (red square), and could be a potential entity identified as an Interested or Affected Party in the landscape."}
+ggplot() + theme_void(14) +
+  geom_sf(data = places_sf2, fill = 'lightblue', color = 'darkblue') + 
+  geom_sf(data = aoi_sf2, fill = NA, color = 'darkred', lwd =1)+
+  geom_sf_text(data = places_sf2, aes(label = NAME)) +
+  coord_sf(crs = 3857)
+```
+
+The last attempt at identifying IAP through US Census data is to query *tigris* for school districts. 
+Almost every square bit of the US is assigned to a school district, and the rural landscape around Unity Environmental University is no exception: 
+
+```{r eval=FALSE}
+me_sc <- school_districts(state = 'ME') 
+schools_sf2 <- 
+  me_sc %>%
+      st_crop(aoi_sf2)
+schools_sf2
+```
+
+```{r echo = FALSE}
+schools_sf2 %>%
+  select(NAME)
+```
+
+Three different school districts---note, not necessary the actual school facilities---are found in the landscape around Unity Environmental University:
+
+```{r echo = FALSE, message=FALSE, fig.cap="Three school districts within the original AOI (red square)."}
+ggplot() + theme_void(14) +
+  geom_sf(data = schools_sf2, fill = 'lightblue', color = 'darkblue') + 
+  geom_sf(data = aoi_sf2, fill = NA, color = 'darkred', lwd =1)+
+  geom_sf_text(data = schools_sf2 %>%
+               # this little trick throws a line break into spaces
+                 mutate(NAME = str_replace_all(NAME, ' ', '\n')), 
+               aes(label = NAME)) +
+  coord_sf(crs = 3857)
+```
+

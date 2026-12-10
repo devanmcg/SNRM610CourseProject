@@ -25,7 +25,7 @@ While you are free to focus on anywhere in the world, you will have to find your
 Unless you are experienced in finding and working with geospatial data, you are strongly advised to select a landscape in a CONUS state.
 
 The main priority is to select an *interesting landscape*---in this case, one that has a diversity of land ownership and/or land uses, ideally with a variety of conservation-focused land, whether parks, wildlife management areas, or any other public land. 
-Figure \@ref(fig:ThreeLandscapes) offers some examples of 'boring' and 'interesting' landscapes in terms of the course project.
+Figure \@ref(fig:ThreeLandscapes) offers some examples of "boring" and "interesting" landscapes in terms of the course project.
 
 <div class="figure" style="text-align: center">
 <img src="./figures/ThreeLandscapes.png" alt="Three Midwestern landscapes with variable potential for analysis in the course project. Buffalo Center, Iowa, is almost entirely surrounded by cropland and isn't a good example of patchines or heterogeneity. The area around Forest City, Iowa, has some patches of green in the croploand matrix. The area northeast of Bemidji, Minnesota, appears to have a mosaic of land ownership." width="65%" />
@@ -191,22 +191,24 @@ To clean it up a bit, convert meters to kilometers:
 ``` r
 ew = bb[4] - bb[2]
 ns = bb[3] - bb[1]
-tibble(`East-West` = ew*0.001, # arithmetic for m to km
-       `North-South` = ns*0.001) %>%
+# use tibble to create a tidy table from scratch
+tibble(EastWest = ew*0.001, # arithmetic for m to km
+       NorthSouth = ns*0.001) %>%
   round(1) 
 ```
 
 ```
 ## # A tibble: 1 × 2
-##   `East-West` `North-South`
-##         <dbl>         <dbl>
-## 1          10            10
+##   EastWest NorthSouth
+##      <dbl>      <dbl>
+## 1       10         10
 ```
 
 One can build a neat little table that contains all of this information: 
 
 
 ``` r
+# Enclose a column name with ` ` to include spaces and characters like ( )
 tibble(`Centroid (deg Long Lat) ` = paste0(cent[1], ', ', cent[2]), 
        `Area (Sq Km)` = as.numeric(SqKm %>% round(1)), 
        `East-West (km)` = round(ew*0.001, 1), 
@@ -267,7 +269,7 @@ ggplot() + theme_bw() +
 For the most part, you will find it much easier to use QGIS to visualize vector data over a base layer---as just one example, there is a QGIS plugin called "BasemapTiles" that offers several options for base layers.
 
 But it is also possible to fetch base layer data to create more information-rich maps in **R**. 
-This section demonstrates how to fetch OpenStreetMap data as a background for the AOI using `OpenStreetMap::openmap`^[Note: *OpenStreetMap* requires Java to be installed on your machine. If you don't have Java installed, you'll get an error such as "`error: JAVA_HOME cannot be determined from the Registry`". If you get such an error, go install Jave from [https://java.com/en/download/manual.jsp](https://java.com/en/download/manual.jsp) and come back.]. 
+This section demonstrates how to fetch OpenStreetMap data as a background for the AOI using `OpenStreetMap::openmap`^[*OpenStreetMap* requires Java to be installed on your machine. If you don't have Java installed, you'll get an error such as "`error: JAVA_HOME cannot be determined from the Registry`". If you get such an error, go install Jave from [https://java.com/en/download/manual.jsp](https://java.com/en/download/manual.jsp) and come back.]. 
 
 ### Tweak coordinates for request
 

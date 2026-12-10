@@ -37,7 +37,7 @@ pacman::p_load(FedData, terra)
   writeRaster(lc_sr, file='./data/NLCD.tif')
 ```
       
-*Note: If running the above returns an error such as `Error in curl::curl_fetch_memory(url, handle = handle) : Error in the HTTP2 framing layer [www.mrlc.gov]`, just try to run it again. Some service on the other side was likely just busy in the moment you made your request.*
+*If running the above returns an error such as `Error in curl::curl_fetch_memory(url, handle = handle) : Error in the HTTP2 framing layer [www.mrlc.gov]`, just try to run it again. Some service on the other side was likely just busy in the moment you made your request.*
 
 There are several options for visualizing these data. 
 Firstly, *terra* supports the base `plot` function (Fig. \@ref(fig:lcaoiplot)): 
@@ -84,7 +84,7 @@ lc_sf <-
 ``` r
 lc_sf %>%
   ggplot() + theme_bw() +
-  geom_sf(aes(fill = Class))
+    geom_sf(aes(fill = Class))
 ```
 
 <div class="figure">
@@ -120,7 +120,7 @@ So 30 m $\times$ 30 m = 900 m^2^:
            Ha = SqM * 0.0001,   # Convert default square meters to hectares
            `% landscape` = round((Ha/aoi_ha)*100, 1)) %>%
     arrange(desc(Ha)) %>%
-    knitr::kable() # simple table function
+      knitr::kable() # simple table function
 ```
 
 
@@ -194,7 +194,7 @@ padus_sf %>%
   mutate(SqM = nCells * 900, 
          Ha = SqM * 0.0001) %>%
   arrange(desc(Ha)) %>%
-  knitr::kable()
+    knitr::kable()
 ```
 
 
@@ -296,17 +296,17 @@ Here the proportions of each landscape are calculated and presented as a bar gra
   filter(Prop > 0.02) %>%
 # Plot as a bar chart
   ggplot() + theme_bw(14) +
-  geom_bar(aes(x = reorder(Class, -Prop), 
-               y = Prop, 
-               fill = Name), 
-           stat = 'identity', 
-           position = position_dodge()) +
-  labs(x = "Land cover classification", 
-       y = "Proportion covered") +
-  theme(legend.position = 'inside', 
-        legend.position.inside = c(0.8, 0.75), 
-        axis.text.x = element_text(color = 'black'), 
-        panel.grid.major.x = element_blank())
+    geom_bar(aes(x = reorder(Class, -Prop), 
+                 y = Prop, 
+                 fill = Name), 
+             stat = 'identity', 
+             position = position_dodge()) +
+    labs(x = "Land cover classification", 
+         y = "Proportion covered") +
+    theme(legend.position = 'inside', 
+          legend.position.inside = c(0.8, 0.75), 
+          axis.text.x = element_text(color = 'black'), 
+          panel.grid.major.x = element_blank())
 ```
 
 <div class="figure">
@@ -438,11 +438,11 @@ In doing this, one can build a multi-layer raster file that stores each season a
 
 
 ``` r
-# retrieve NDVI from temp folder, create multi-layer raster file to save locally  
-ndvi <- rast(spr_vi)              # Initiate with first layer
-names(ndvi) <- "Spring"                # rename with specific season
-ndvi$Summer <- rast(sum_vi)      # attach second layer to assigned name
-ndvi$Fall <- rast(fall_vi)      # attach second layer to assigned name
+# retrieve NDVI from temp folder & create multi-layer raster file to save locally  
+  ndvi <- rast(spr_vi)          # Initiate with first layer
+  names(ndvi) <- "Spring"       # rename with specific season
+  ndvi$Summer <- rast(sum_vi)   # attach second layer to assigned name
+  ndvi$Fall <- rast(fall_vi)    # attach second layer to assigned name
 ```
 
 When multiple layers are stored in a single spatRaster object, `plot` automatically shows them all:
@@ -480,15 +480,15 @@ pp_lc <-
 
 pp_lc %>%
   ggplot() + theme_void() +
-  geom_sf(aes(fill = Class)) +
-    # some ggplot wizardry to hack labels:
-     geom_sf_label(data = . %>%
-                     group_by(Name) %>%
-                     slice(1) , 
-                   aes(label = Name), 
-                   # these values unique to example
-                   position = position_nudge(x = c(000, -500), 
-                                             y = c(-2500, 1500)))
+    geom_sf(aes(fill = Class)) +
+      # some ggplot wizardry to hack labels:
+       geom_sf_label(data = . %>%
+                       group_by(Name) %>%
+                       slice(1) , 
+                     aes(label = Name), 
+                     # these values unique to example
+                     position = position_nudge(x = c(000, -500), 
+                                               y = c(-2500, 1500)))
 ```
 
 <div class="figure">
@@ -513,7 +513,7 @@ pp_lc_sum <-
 
 pp_lc_sum %>%
   mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
-  knitr::kable()
+    knitr::kable()
 ```
 
 

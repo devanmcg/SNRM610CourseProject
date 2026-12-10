@@ -4,18 +4,18 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>SNRM 610 Course Project</title>
-  <meta name="description" content="SNRM 610 Course Project" />
+  <title>Course Project Handbook</title>
+  <meta name="description" content="Course Project Handbook" />
   <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="SNRM 610 Course Project" />
+  <meta property="og:title" content="Course Project Handbook" />
   <meta property="og:type" content="book" />
   
   
   
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="SNRM 610 Course Project" />
+  <meta name="twitter:title" content="Course Project Handbook" />
   
   
   
@@ -250,7 +250,7 @@ div.csl-indent {
       <div class="body-inner">
         <div class="book-header" role="navigation">
           <h1>
-            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">SNRM 610 Course Project</a>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Course Project Handbook</a>
           </h1>
         </div>
 
@@ -259,9 +259,9 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 <div id="header">
-<h1 class="title">SNRM 610 Course Project</h1>
-<h2 class="subtitle"><em>Worked examples of weekly assignments</em></h2>
-<p class="date"><em>Last compiled: 2026-12-07</em></p>
+<h1 class="title">Course Project Handbook</h1>
+<h2 class="subtitle"><em>Script and worked examples of weekly assignments for the SNRM 610 course project</em></h2>
+<p class="date"><em>Last compiled: 2026-12-10</em></p>
 </div>
 <div id="intro" class="section level1 unnumbered hasAnchor">
 <h1>Introduction to the Course Project<a href="index.html#intro" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -293,28 +293,28 @@ The core purpose of this exercise is to help you transfer concepts and technique
 <h3><span class="header-section-number">0.1.3</span> Final Deliverables<a href="index.html#final-deliverables" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>In Week 7, you will ultimately submit your plan as a report, 10 pages minimum, that includes supporting material (graphs, tables, images, etc).
 In Week 8, you will complete the course project with a free-standing presentation based on your report.</p>
-<p>Along the way in weeks 1-6 you will complete an exercise that will contribute to a 1-2 page section of the final Plan.
-This document exists to support those exercises by providing detailed, step-by-step instructions to work through example exercises in that demonstrate how to achieve the results required for each assignment; when data analysis and/or visualization is required, <strong>R</strong> script for the example is provided that you can adapt for your own purposes.
-You are neither required to use <strong>R</strong> nor do you even need to work through these examples if you are confident in your ability to perform the required tasks.
-See the <a href="index.html#warning-against-mindless-copy-pasting">Warning against mindless copy-pasting</a> below.</p>
+<p>Along the way—in each of weeks 1-6—you will complete an exercise that will contribute to a 1-2 page section of the final Plan.
+This document exists to support those exercises by providing detailed, step-by-step instructions to work through example exercises in that demonstrate how to achieve the results required for each assignment.
+When data analysis and/or visualization is required, <strong>R</strong> script for the example is provided that you can adapt for your own purposes (See the <a href="index.html#warning-against-mindless-copy-pasting">Warning against mindless copy-pasting</a> below).
+You are neither required to use <strong>R</strong> nor do you even need to work through these examples if you are confident in your ability to perform the required tasks.</p>
 </div>
 </div>
 <div id="getting-started-with-r" class="section level2 hasAnchor" number="0.2">
 <h2><span class="header-section-number">0.2</span> Getting started with <strong>R</strong><a href="index.html#getting-started-with-r" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>For students who want support in performing the tasks required to complete weekly assignments, this document provides worked examples that demonstrate how to perform the various steps.
 Based on the “see one, do one” approach, these examples include complete script for each step that you can modify for your own project.
-These scripts are written for the <strong>R</strong> statistical environment, which you were introduced to in MATH 510.
+These scripts are written for the <strong>R</strong> statistical environment, to which you were introduced in MATH 510.
 While you are not required to use <strong>R</strong> and are welcome to complete your assignments in any program (QGIS, ArcGIS, etc.) or programming language (Python, Matlab, etc.), the step-by-step instructions are only available in <strong>R</strong>, with a few tips for visualization in QGIS.
 You are on your own if you choose not to use <strong>R</strong> or choose not to work through these examples.</p>
 <p>If you do not have <strong>R</strong> installed, visit <a href="https://cran.r-project.org/">https://cran.r-project.org/</a>.
 You are also strongly advised to use R Studio <a href="https://docs.posit.co/ide/user/download.html">https://docs.posit.co/ide/user/download.html</a> or another GUI/IDE of your choice.</p>
+<div id="PackCheckChunk" class="section level3 hasAnchor" number="0.2.1">
+<h3><span class="header-section-number">0.2.1</span> Install required packages<a href="index.html#PackCheckChunk" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The scripts provided to complete the example course project assignments manages extension packages with the <em>pacman</em> package.
 Before you begin, ensure <em>pacman</em> is installed by running this line:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="index.html#cb1-1" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(<span class="st">&quot;pacman&quot;</span>)) <span class="fu">install.packages</span>(<span class="st">&quot;pacman&quot;</span>)</span></code></pre></div>
 <p>Completing these exercises requires several functions available from extension packages that must be installed.</p>
 <p>Run this little chunk to determine whether packages are currently installed:</p>
-<div id="PackCheckChunk" class="section level3 hasAnchor" number="0.2.1">
-<h3><span class="header-section-number">0.2.1</span> Install required packages<a href="index.html#PackCheckChunk" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="index.html#cb2-1" tabindex="-1"></a><span class="co"># All packages that this course project example will require </span></span>
 <span id="cb2-2"><a href="index.html#cb2-2" tabindex="-1"></a>  req_packs <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&#39;tidyverse&#39;</span>,<span class="st">&#39;knitr&#39;</span>,                   <span class="co"># Data wrangling</span></span>
 <span id="cb2-3"><a href="index.html#cb2-3" tabindex="-1"></a>                <span class="st">&#39;sf&#39;</span>,<span class="st">&#39;terra&#39;</span>,<span class="st">&#39;tidyterra&#39;</span>,<span class="st">&#39;spatialEco&#39;</span>, <span class="co"># GIS packages</span></span>
@@ -352,12 +352,14 @@ This means a heavy reliance on</p>
 <ul>
 <li>Data wrangling with <code>dplyr</code> verbs and those of other standard <code>tidyverse</code> packages</li>
 <li><code>ggplot2</code> for visualization</li>
-<li><a href="https://style.tidyverse.org/pipes.html">Pipes</a>! These continue to use the <code>%&gt;%</code> operator and occassionally the <code>.</code> convention, which is not supported by the more modern <code>|&gt;</code> pipe operator; alter pipe operators at your own risk.</li>
+<li><a href="https://style.tidyverse.org/pipes.html">Pipes</a>! These continue to use the <code>%&gt;%</code> operator and occassionally the <code>.</code> convention, which is not supported by the more modern <code>|&gt;</code> pipe operator; alter pipe operators at your own risk. <span class="math inline">\(\dagger\)</span></li>
 <li>The <a href="https://r-spatial.github.io/sf/">simple features (<code>sf</code>)</a> package for geospatial data in vector format</li>
 <li>Raster data are handled with <a href="https://rspatial.github.io/terra/index.html"><code>terra</code></a> supported by <a href="https://dieghernan.github.io/tidyterra/"><code>tidyterra</code></a></li>
 </ul>
 <p>If you already do a lot of work in <strong>R</strong> and have your own preferences—<em>e.g.</em> <code>stars</code> vs <code>terra</code>—you are certainly not required to write your code as above or use these specific packages.
 But for those less familiar with <strong>R</strong>, the script provided will require only minimal modification for you to complete the tasks required for weekly assignments and the course project.</p>
+<p><span class="math inline">\(\dagger\)</span> The savvy—or cynical—among you might note plenty of formatting functions nested/buried inside <code>dplyr</code> verbs like <code>mutate</code> and <code>tibble</code>, <em>e.g.</em> <code>round</code>; <code>as.numeric</code> to deal with quirky output like that from <code>st_area</code>; <code>paste0</code> to quickly combine means and error, or long and lat, in table builds; etc.
+As said above, the script <em>generally</em> follows the tidyverse style guide…</p>
 </div>
 <div id="r-markdown" class="section level3 hasAnchor" number="0.2.3">
 <h3><span class="header-section-number">0.2.3</span> R Markdown<a href="index.html#r-markdown" class="anchor-section" aria-label="Anchor link to header"></a></h3>

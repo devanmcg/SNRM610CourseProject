@@ -640,8 +640,7 @@ mef_p_stats %>%
             `Largest (ha)` = max(PatchHa) %>% round(0), 
             `Smallest (ha)` = min(PatchHa)%>% round(2),
             `Mean area (±SE)` = paste0(round(mean(PatchHa),1), ' ± ', 
-                                               round(sd(PatchHa/sqrt(n()), 2))), 
-             .groups = 'drop') %>%
+                                       round(sd(PatchHa/sqrt(n()), 2))) ) %>%
   knitr::kable()
 ```
 
@@ -705,8 +704,9 @@ ggplot() + theme_void(18) +
 
 ``` r
 # NOTE: Values in coord_sf are unique to the example! 
-# Your landscape will require different values. 
 # You cannot copy-paste this chunk without editing to complete your assignment.
+# Your landscape will require different coordinates to set a map extent. 
+# Run st_bbox(aoi_sf) to find them, using st_transform(3857) if necessary
 ```
 
 ### Evaluating patch configuration 
@@ -793,8 +793,7 @@ mef_p_core %>%
             `Largest (ha)` = max(CoreHa) %>% round(0), 
             `Smallest (ha)` = min(CoreHa)%>% round(2),
             `Mean area (±SE)` = paste0(round(mean(CoreHa),1), ' ± ', 
-                                               round(sd(CoreHa/sqrt(n()), 2))),
-           .groups = 'drop') %>%
+                                       round(sd(CoreHa/sqrt(n()), 2))) ) %>%
   knitr::kable()
 ```
 
@@ -812,7 +811,7 @@ Table: (\#tab:unnamed-chunk-26)Summary statistics for core area (at least 60 m f
 # It is very likely you will want to investigate different land cover classes
 ```
 
-Note that the smallest core areas are still a single pixel (0.09 ha), but as configured here, they are in the center of patches that include the core pixel + two pixels in each direction.
+The smallest core areas are still a single pixel (0.09 ha), but as configured here, they are in the center of patches that include the core pixel + two pixels in each direction.
 
 These patch configurations can be visualized as well. 
 The `get_boundaries` function returns not just the boundaries of patches, but distinguishes edges from core areas using the same `edge_depth` argument as above, using values of 1 and 0, respectively. 
@@ -845,9 +844,7 @@ ggplot() + theme_void(18) +
 <img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-27-1.png" alt="" width="672" />
 
 ``` r
-# NOTE: Values in coord_sf are unique to the example! 
-# Your landscape will require different values. 
-# You cannot copy-paste this chunk without editing to complete your assignment.
+# NOTE: Values in coord_sf are unique to the example! See above.
 ```
 
 Getting to see core areas on the map naturally makes one wonder whether they fall into any of the conservation area features analysed previously. 
@@ -877,9 +874,7 @@ ggplot() + theme_void(18) +
 <img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-28-1.png" alt="" width="672" />
 
 ``` r
-# NOTE: Values in coord_sf are unique to the example! 
-# Your landscape will require different values. 
-# You cannot copy-paste this chunk without editing to complete your assignment.
+# NOTE: Values in coord_sf are unique to the example! See above.
 ```
 
 

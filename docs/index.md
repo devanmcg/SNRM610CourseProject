@@ -1,7 +1,7 @@
 --- 
-title: "SNRM 610 Course Project"
-subtitle: "Worked examples of weekly assignments"
-date: "Last compiled: 2026-12-07"
+title: "Course Project Handbook"
+subtitle: "Script and worked examples of weekly assignments for the SNRM 610 course project"
+date: "Last compiled: 2026-12-10"
 site: bookdown::bookdown_site
 output: 
   bookdown::gitbook:
@@ -54,21 +54,23 @@ This process combines several quantitative and qualitative skills to apply core 
 In Week 7, you will ultimately submit your plan as a report, 10 pages minimum, that includes supporting material (graphs, tables, images, etc). 
 In Week 8, you will complete the course project with a free-standing presentation based on your report.
 
-Along the way in weeks 1-6 you will complete an exercise that will contribute to a 1-2 page section of the final Plan. 
-This document exists to support those exercises by providing detailed, step-by-step instructions to work through example exercises in that demonstrate how to achieve the results required for each assignment; when data analysis and/or visualization is required, **R** script for the example is provided that you can adapt for your own purposes. 
+Along the way---in each of weeks 1-6---you will complete an exercise that will contribute to a 1-2 page section of the final Plan. 
+This document exists to support those exercises by providing detailed, step-by-step instructions to work through example exercises in that demonstrate how to achieve the results required for each assignment. 
+When data analysis and/or visualization is required, **R** script for the example is provided that you can adapt for your own purposes (See the [Warning against mindless copy-pasting] below).
 You are neither required to use **R** nor do you even need to work through these examples if you are confident in your ability to perform the required tasks.
-See the [Warning against mindless copy-pasting] below.
 
 ## Getting started with **R**
 
 For students who want support in performing the tasks required to complete weekly assignments, this document provides worked examples that demonstrate how to perform the various steps. 
 Based on the "see one, do one" approach, these examples include complete script for each step that you can modify for your own project.
-These scripts are written for the **R** statistical environment, which you were introduced to in MATH 510. 
+These scripts are written for the **R** statistical environment, to which you were introduced in MATH 510. 
 While you are not required to use **R** and are welcome to complete your assignments in any program (QGIS, ArcGIS, etc.) or programming language (Python, Matlab, etc.), the step-by-step instructions are only available in **R**, with a few tips for visualization in QGIS. 
 You are on your own if you choose not to use **R** or choose not to work through these examples.
 
 If you do not have **R** installed, visit [https://cran.r-project.org/](https://cran.r-project.org/).
 You are also strongly advised to use R Studio [https://docs.posit.co/ide/user/download.html](https://docs.posit.co/ide/user/download.html) or another GUI/IDE of your choice.
+
+### Install required packages {#PackCheckChunk}
 
 The scripts provided to complete the example course project assignments manages extension packages with the *pacman* package. 
 Before you begin, ensure *pacman* is installed by running this line:
@@ -81,8 +83,6 @@ if (!require("pacman")) install.packages("pacman")
 Completing these exercises requires several functions available from extension packages that must be installed. 
 
 Run this little chunk to determine whether packages are currently installed: 
-
-### Install required packages {#PackCheckChunk}
 
 
 ``` r
@@ -130,12 +130,15 @@ This means a heavy reliance on
 
 * Data wrangling with `dplyr` verbs and those of other standard `tidyverse` packages
 * `ggplot2` for visualization
-* [Pipes](https://style.tidyverse.org/pipes.html)! These continue to use the `%>%` operator and occassionally the `.` convention, which is not supported by the more modern `|>` pipe operator; alter pipe operators at your own risk. 
+* [Pipes](https://style.tidyverse.org/pipes.html)! These continue to use the `%>%` operator and occassionally the `.` convention, which is not supported by the more modern `|>` pipe operator; alter pipe operators at your own risk. $\dagger$
 * The [simple features (`sf`)](https://r-spatial.github.io/sf/) package for geospatial data in vector format
 * Raster data are handled with [`terra`](https://rspatial.github.io/terra/index.html) supported by [`tidyterra`](https://dieghernan.github.io/tidyterra/)
 
 If you already do a lot of work in **R** and have your own preferences---*e.g.* `stars` vs `terra`---you are certainly not required to write your code as above or use these specific packages.
 But for those less familiar with **R**, the script provided will require only minimal modification for you to complete the tasks required for weekly assignments and the course project.
+
+$\dagger$ The savvy---or cynical---among you might note plenty of formatting functions nested/buried inside `dplyr` verbs like `mutate` and `tibble`, *e.g.* `round`; `as.numeric` to deal with quirky output like that from `st_area`; `paste0` to quickly combine means and error, or long and lat, in table builds; etc.
+As said above, the script *generally* follows the tidyverse style guide...
 
 ### R Markdown
 

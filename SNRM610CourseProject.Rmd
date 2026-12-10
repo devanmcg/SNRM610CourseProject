@@ -1,6 +1,6 @@
 --- 
-title: "SNRM 610 Course Project"
-subtitle: "Worked examples of weekly assignments"
+title: "Course Project Handbook"
+subtitle: "Script and worked examples of weekly assignments for the SNRM 610 course project"
 date: "Last compiled: `r Sys.Date()`"
 site: bookdown::bookdown_site
 output: 
@@ -10,7 +10,7 @@ output:
         collapse: section
         scroll_highlight: true
 documentclass: book
-bibliography: [book.bib, packages.bib]
+bibliography: [resources.bib, packages.bib]
 biblio-style: apalike
 link-citations: yes
 #github-repo: rstudio/bookdown-demo
