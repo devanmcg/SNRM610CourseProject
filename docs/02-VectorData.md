@@ -527,7 +527,7 @@ Even natural areas-heavy landscapes can include urban areas (towns or cities) an
 While it is possible your landscape does not have any urban areas to consider, it is worth taking a look. 
 This script demonstrates how to query US Census Bureau data for your AOI. 
 
-The *tigris* package provides easy funcations to import a variety of US Census Bureau geographical datasets---essentially the boundaries of administrative divisions relevant to the US Census---into your **R** environment.
+The *tigris* package provides easy functions to import a variety of US Census Bureau geographical datasets---essentially the boundaries of administrative divisions relevant to the US Census---into your **R** environment.
 We'll focus on three here: 
 
 
@@ -571,6 +571,7 @@ ua_sf2
 ```
 
 Unfortunately for the purpose of this demonstration, there are no features classified as "urban areas" by the US Census Bureau (basically, a population center $\geq$ 2,500 persons) in the landscape around Unity Environmental University. 
+(You might recall from above a town called Pownal listed as owning some land in the PAD-US dataset; it does not appear here because it has a population under 2,500 and like other such small places, is (grouped into a broader Statistical Area)[https://en.wikipedia.org/wiki/Pownal%2C_Maine] for the purposes of the US Census).
 You might also find this to be the case, and that is fine; you can simply report that no urban areas were identified. 
 
 To press on with the demonstration, however, one can increase the extent of the AOI to try and capture peripheral urban areas: 
@@ -625,7 +626,7 @@ For the purposes of the example, we pull down the dataset for Maine:
 
 
 ``` r
-me_pl <- places(state = 'ME') 
+me_pl <- places(state = 'ME') # ME for example only
 places_sf2 <- 
   me_pl %>%
       st_crop(aoi_sf2)
@@ -644,7 +645,16 @@ places_sf2 %>%
 ## 1 Gray POLYGON ((-70.32882 43.8714...
 ```
 
-The `places` function managed to snag a tiny corner of a nearby town called Gray; this place is too small to qualify as proper urban area: 
+The `places` function managed to snag a tiny corner of a nearby town called Gray; which apparently has too small of a human population to qualify as proper urban area: 
+
+
+``` r
+ggplot() + theme_void(14) +
+  geom_sf(data = places_sf2, fill = 'lightblue', color = 'darkblue') + 
+  geom_sf(data = aoi_sf2, fill = NA, color = 'darkred', lwd =1)+
+  geom_sf_text(data = places_sf2, aes(label = NAME)) +
+  coord_sf(crs = 3857)
+```
 
 <div class="figure">
 <img src="02-VectorData_files/figure-html/unnamed-chunk-24-1.png" alt="A tiny sliver of Gray, ME falls within the original AOI (red square), and could be a potential entity identified as an Interested or Affected Party in the landscape." width="672" />
@@ -677,6 +687,18 @@ schools_sf2
 ```
 
 Three different school districts---note, not necessary the actual school facilities---are found in the landscape around Unity Environmental University:
+
+
+``` r
+ggplot() + theme_void(14) +
+  geom_sf(data = schools_sf2, fill = 'lightblue', color = 'darkblue') + 
+  geom_sf(data = aoi_sf2, fill = NA, color = 'darkred', lwd =1)+
+  geom_sf_text(data = schools_sf2 %>%
+               # this little trick throws a line break into spaces
+                 mutate(NAME = str_replace_all(NAME, ' ', '\n')), 
+               aes(label = NAME)) +
+  coord_sf(crs = 3857)
+```
 
 <div class="figure">
 <img src="02-VectorData_files/figure-html/unnamed-chunk-27-1.png" alt="Three school districts within the original AOI (red square)." width="672" />

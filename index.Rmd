@@ -75,14 +75,14 @@ You are also strongly advised to use R Studio [https://docs.posit.co/ide/user/do
 
 ### Install required packages {#PackCheckChunk}
 
-The scripts provided to complete the example course project assignments manages extension packages with the *pacman* package. 
+Completing these exercises requires several functions available from extension packages that must be installed. 
+
+The scripts provided to complete the example course project assignments manage extension packages with the *pacman* package. 
 Before you begin, ensure *pacman* is installed by running this line:
 
 ```{r eval = FALSE, include=TRUE}
 if (!require("pacman")) install.packages("pacman")
 ```
-
-Completing these exercises requires several functions available from extension packages that must be installed. 
 
 Run this little chunk to determine whether packages are currently installed: 
 
@@ -93,30 +93,28 @@ Run this little chunk to determine whether packages are currently installed:
                 'osmdata','OpenStreetMap',             # OpenStreetMap data
                 'tigris', 'FedData', 'rsi')            # Data connectors
 # empty tibble object to store results
-  pack_status = tibble(Package = as.character(), 
-                       Installed = as.logical() ) 
+  pack_status = data.frame(Package = as.character(), 
+                           Installed = as.logical() ) 
 # Loop through required packages and populate status tibble  
   for(i in 1:length(req_packs)) {
-        tibble(
+        data.frame(
                 Package = req_packs[i], 
                 Installed = pacman::p_isinstalled(req_packs[i]) 
-                ) %>%
-          bind_rows(pack_status) -> pack_status }
+                ) |>
+          rbind(pack_status) -> pack_status }
 # Print a table of required packages and their current status 
-  pack_status %>% knitr::kable() 
+  pack_status 
 ```
 
 To install missing packages (`Installed = FALSE`), run this script: 
 
 ```{r  eval=FALSE}
 # create missing packages object
-  missing_packs <-
-    pack_status %>%
-      filter(Installed == FALSE)
+  missing_packs <- pack_status[pack_status$Installed == FALSE,]
 # loop through missing packages and install with pacman::p_install
   for(i in 1:length(missing_packs)) {
-        mp = missing_packs$Package[i]
-        pacman::p_install(mp) }
+        pacman::p_install(missing_packs$Package[i])
+    }
 ```
 
 You can run the [Package checking chunk](#PackCheckChunk) again to make sure everything is there. 

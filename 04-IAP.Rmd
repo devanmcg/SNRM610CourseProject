@@ -10,7 +10,9 @@ Such entities might include:
 * Schools or universities
 
 To identify these entities, start with the PAD-US database and scrutinize places identified in services like OpenStreetMap. 
-Search for these entities on the Internet. 
+You can also look for urban areas or places in the US Census Bureau spatial data via *tigris*; smaller towns might be visible on OpenStreetMap online.
+
+Search up these entities on the Internet. 
 If there is a municipality in your landscape or nearby, you can research the municipality, find a local newspaper online, etc. 
 
 Using the landscape around Unity Environmental University as an example, two interesting IAPs include:

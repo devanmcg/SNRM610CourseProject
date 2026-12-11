@@ -1,7 +1,7 @@
 --- 
-title: "Course Project Handbook"
+title: "Landscape Ecology Course Project Handbook"
 subtitle: "Script and worked examples of weekly assignments for the SNRM 610 course project"
-date: "Last compiled: 2026-12-10"
+date: "Last compiled: 2026-12-11"
 site: bookdown::bookdown_site
 output: 
   bookdown::gitbook:
@@ -13,8 +13,6 @@ documentclass: book
 bibliography: [resources.bib, packages.bib]
 biblio-style: apalike
 link-citations: yes
-#github-repo: rstudio/bookdown-demo
-#description: "This is a minimal example of using the bookdown package to write a book. The output format for this example is bookdown::gitbook."
 ---
 
 # Introduction to the Course Project {- #intro}
@@ -72,7 +70,9 @@ You are also strongly advised to use R Studio [https://docs.posit.co/ide/user/do
 
 ### Install required packages {#PackCheckChunk}
 
-The scripts provided to complete the example course project assignments manages extension packages with the *pacman* package. 
+Completing these exercises requires several functions available from extension packages that must be installed. 
+
+The scripts provided to complete the example course project assignments manage extension packages with the *pacman* package. 
 Before you begin, ensure *pacman* is installed by running this line:
 
 
@@ -80,29 +80,27 @@ Before you begin, ensure *pacman* is installed by running this line:
 if (!require("pacman")) install.packages("pacman")
 ```
 
-Completing these exercises requires several functions available from extension packages that must be installed. 
-
 Run this little chunk to determine whether packages are currently installed: 
 
 
 ``` r
-# All packages that this course project example will require 
+# All packages that the Handbook examples rely upon 
   req_packs = c('tidyverse','knitr',                   # Data wrangling
                 'sf','terra','tidyterra','spatialEco', # GIS packages
                 'osmdata','OpenStreetMap',             # OpenStreetMap data
-                'FedData', 'rsi')                      # Data connectors
+                'tigris', 'FedData', 'rsi')            # Data connectors
 # empty tibble object to store results
-  pack_status = tibble(Package = as.character(), 
+  pack_status = data.frame(Package = as.character(), 
                        Installed = as.logical() ) 
 # Loop through required packages and populate status tibble  
   for(i in 1:length(req_packs)) {
-        tibble(
+        data.frame(
                 Package = req_packs[i], 
                 Installed = pacman::p_isinstalled(req_packs[i]) 
-                ) %>%
-          bind_rows(pack_status) -> pack_status }
+                ) |>
+          rbind(pack_status) -> pack_status }
 # Print a table of required packages and their current status 
-  pack_status %>% knitr::kable() 
+  pack_status 
 ```
 
 To install missing packages (`Installed = FALSE`), run this script: 
@@ -110,13 +108,11 @@ To install missing packages (`Installed = FALSE`), run this script:
 
 ``` r
 # create missing packages object
-  missing_packs <-
-    pack_status %>%
-      filter(Installed == FALSE)
+  missing_packs <- pack_status[pack_status$Installed == FALSE,]
 # loop through missing packages and install with pacman::p_install
   for(i in 1:length(missing_packs)) {
-        mp = missing_packs$Package[i]
-        pacman::p_install(mp) }
+        pacman::p_install(missing_packs$Package[i])
+    }
 ```
 
 You can run the [Package checking chunk](#PackCheckChunk) again to make sure everything is there. 
@@ -144,7 +140,16 @@ As said above, the script *generally* follows the tidyverse style guide...
 
 You are encouraged---but not required---to generate homework assignments with [R markdown](https://rmarkdown.rstudio.com/) (`.Rmd` --> Word or PDF) prior to submission.
 To learn about or refresh your skills in R markdown, see the [official documentation](https://rmarkdown.rstudio.com/articles_intro.html) from the folks at R studio.
-[This resource from another course that lives online](https://www.introranger.org/post/intro-r-markdown/) ought to be helpful as well.
+[This introductory resource from another course that lives online](https://www.introranger.org/post/intro-r-markdown/) ought to be helpful as well.
+
+Once you have the basics of R markdown, or have them already, [this post on intermediate R markdown skills](https://www.introranger.org/post/intermediate-r-markdown/) will help you prepare your homework submissions. 
+
+If you chose to use R markdown, note that it is a requirement that the document you submit be free of code chunks and non-results output from **R** such as messages and warnings output by packages and functions. 
+While you can delete anything that comes through from the rendered Word document prior to submission, you can also take steps to prevent them from coming through in the first place.
+See [step one here for a code chunk to silence messages and warnings](https://www.introranger.org/post/intermediate-r-markdown/#add-script-appendix). 
+
+While code chunks cannot be included in the body of the document, you are welcome (but not required) to provide the **R** script as an Appendix at the end. 
+[This post explains how to do so](https://www.introranger.org/post/intermediate-r-markdown/#add-script-appendix). 
 
 ## Warning against mindless copy-pasting 
 

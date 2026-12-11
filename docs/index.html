@@ -4,18 +4,18 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Course Project Handbook</title>
-  <meta name="description" content="Course Project Handbook" />
+  <title>Landscape Ecology Course Project Handbook</title>
+  <meta name="description" content="Landscape Ecology Course Project Handbook" />
   <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="Course Project Handbook" />
+  <meta property="og:title" content="Landscape Ecology Course Project Handbook" />
   <meta property="og:type" content="book" />
   
   
   
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Course Project Handbook" />
+  <meta name="twitter:title" content="Landscape Ecology Course Project Handbook" />
   
   
   
@@ -204,6 +204,7 @@ div.csl-indent {
 <li class="chapter" data-level="2.2.1" data-path="VecDat.html"><a href="VecDat.html#view-and-clean-data"><i class="fa fa-check"></i><b>2.2.1</b> View and clean data</a></li>
 <li class="chapter" data-level="2.2.2" data-path="VecDat.html"><a href="VecDat.html#summarize-land-ownership"><i class="fa fa-check"></i><b>2.2.2</b> Summarize land ownership</a></li>
 </ul></li>
+<li class="chapter" data-level="2.3" data-path="VecDat.html"><a href="VecDat.html#fetch-us-census-bureau-data"><i class="fa fa-check"></i><b>2.3</b> Fetch US Census Bureau data</a></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html"><i class="fa fa-check"></i><b>3</b> Raster data: Categorical and continuous vegetation data</a>
 <ul>
@@ -250,7 +251,7 @@ div.csl-indent {
       <div class="body-inner">
         <div class="book-header" role="navigation">
           <h1>
-            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Course Project Handbook</a>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Landscape Ecology Course Project Handbook</a>
           </h1>
         </div>
 
@@ -259,9 +260,9 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 <div id="header">
-<h1 class="title">Course Project Handbook</h1>
+<h1 class="title">Landscape Ecology Course Project Handbook</h1>
 <h2 class="subtitle"><em>Script and worked examples of weekly assignments for the SNRM 610 course project</em></h2>
-<p class="date"><em>Last compiled: 2026-12-10</em></p>
+<p class="date"><em>Last compiled: 2026-12-11</em></p>
 </div>
 <div id="intro" class="section level1 unnumbered hasAnchor">
 <h1>Introduction to the Course Project<a href="index.html#intro" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -310,37 +311,35 @@ You are on your own if you choose not to use <strong>R</strong> or choose not to
 You are also strongly advised to use R Studio <a href="https://docs.posit.co/ide/user/download.html">https://docs.posit.co/ide/user/download.html</a> or another GUI/IDE of your choice.</p>
 <div id="PackCheckChunk" class="section level3 hasAnchor" number="0.2.1">
 <h3><span class="header-section-number">0.2.1</span> Install required packages<a href="index.html#PackCheckChunk" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>The scripts provided to complete the example course project assignments manages extension packages with the <em>pacman</em> package.
+<p>Completing these exercises requires several functions available from extension packages that must be installed.</p>
+<p>The scripts provided to complete the example course project assignments manage extension packages with the <em>pacman</em> package.
 Before you begin, ensure <em>pacman</em> is installed by running this line:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="index.html#cb1-1" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(<span class="st">&quot;pacman&quot;</span>)) <span class="fu">install.packages</span>(<span class="st">&quot;pacman&quot;</span>)</span></code></pre></div>
-<p>Completing these exercises requires several functions available from extension packages that must be installed.</p>
 <p>Run this little chunk to determine whether packages are currently installed:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="index.html#cb2-1" tabindex="-1"></a><span class="co"># All packages that this course project example will require </span></span>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="index.html#cb2-1" tabindex="-1"></a><span class="co"># All packages that the Handbook examples rely upon </span></span>
 <span id="cb2-2"><a href="index.html#cb2-2" tabindex="-1"></a>  req_packs <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&#39;tidyverse&#39;</span>,<span class="st">&#39;knitr&#39;</span>,                   <span class="co"># Data wrangling</span></span>
 <span id="cb2-3"><a href="index.html#cb2-3" tabindex="-1"></a>                <span class="st">&#39;sf&#39;</span>,<span class="st">&#39;terra&#39;</span>,<span class="st">&#39;tidyterra&#39;</span>,<span class="st">&#39;spatialEco&#39;</span>, <span class="co"># GIS packages</span></span>
 <span id="cb2-4"><a href="index.html#cb2-4" tabindex="-1"></a>                <span class="st">&#39;osmdata&#39;</span>,<span class="st">&#39;OpenStreetMap&#39;</span>,             <span class="co"># OpenStreetMap data</span></span>
-<span id="cb2-5"><a href="index.html#cb2-5" tabindex="-1"></a>                <span class="st">&#39;FedData&#39;</span>, <span class="st">&#39;rsi&#39;</span>)                      <span class="co"># Data connectors</span></span>
+<span id="cb2-5"><a href="index.html#cb2-5" tabindex="-1"></a>                <span class="st">&#39;tigris&#39;</span>, <span class="st">&#39;FedData&#39;</span>, <span class="st">&#39;rsi&#39;</span>)            <span class="co"># Data connectors</span></span>
 <span id="cb2-6"><a href="index.html#cb2-6" tabindex="-1"></a><span class="co"># empty tibble object to store results</span></span>
-<span id="cb2-7"><a href="index.html#cb2-7" tabindex="-1"></a>  pack_status <span class="ot">=</span> <span class="fu">tibble</span>(<span class="at">Package =</span> <span class="fu">as.character</span>(), </span>
+<span id="cb2-7"><a href="index.html#cb2-7" tabindex="-1"></a>  pack_status <span class="ot">=</span> <span class="fu">data.frame</span>(<span class="at">Package =</span> <span class="fu">as.character</span>(), </span>
 <span id="cb2-8"><a href="index.html#cb2-8" tabindex="-1"></a>                       <span class="at">Installed =</span> <span class="fu">as.logical</span>() ) </span>
 <span id="cb2-9"><a href="index.html#cb2-9" tabindex="-1"></a><span class="co"># Loop through required packages and populate status tibble  </span></span>
 <span id="cb2-10"><a href="index.html#cb2-10" tabindex="-1"></a>  <span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(req_packs)) {</span>
-<span id="cb2-11"><a href="index.html#cb2-11" tabindex="-1"></a>        <span class="fu">tibble</span>(</span>
+<span id="cb2-11"><a href="index.html#cb2-11" tabindex="-1"></a>        <span class="fu">data.frame</span>(</span>
 <span id="cb2-12"><a href="index.html#cb2-12" tabindex="-1"></a>                <span class="at">Package =</span> req_packs[i], </span>
 <span id="cb2-13"><a href="index.html#cb2-13" tabindex="-1"></a>                <span class="at">Installed =</span> pacman<span class="sc">::</span><span class="fu">p_isinstalled</span>(req_packs[i]) </span>
-<span id="cb2-14"><a href="index.html#cb2-14" tabindex="-1"></a>                ) <span class="sc">%&gt;%</span></span>
-<span id="cb2-15"><a href="index.html#cb2-15" tabindex="-1"></a>          <span class="fu">bind_rows</span>(pack_status) <span class="ot">-&gt;</span> pack_status }</span>
+<span id="cb2-14"><a href="index.html#cb2-14" tabindex="-1"></a>                ) <span class="sc">|&gt;</span></span>
+<span id="cb2-15"><a href="index.html#cb2-15" tabindex="-1"></a>          <span class="fu">rbind</span>(pack_status) <span class="ot">-&gt;</span> pack_status }</span>
 <span id="cb2-16"><a href="index.html#cb2-16" tabindex="-1"></a><span class="co"># Print a table of required packages and their current status </span></span>
-<span id="cb2-17"><a href="index.html#cb2-17" tabindex="-1"></a>  pack_status <span class="sc">%&gt;%</span> knitr<span class="sc">::</span><span class="fu">kable</span>() </span></code></pre></div>
+<span id="cb2-17"><a href="index.html#cb2-17" tabindex="-1"></a>  pack_status </span></code></pre></div>
 <p>To install missing packages (<code>Installed = FALSE</code>), run this script:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="index.html#cb3-1" tabindex="-1"></a><span class="co"># create missing packages object</span></span>
-<span id="cb3-2"><a href="index.html#cb3-2" tabindex="-1"></a>  missing_packs <span class="ot">&lt;-</span></span>
-<span id="cb3-3"><a href="index.html#cb3-3" tabindex="-1"></a>    pack_status <span class="sc">%&gt;%</span></span>
-<span id="cb3-4"><a href="index.html#cb3-4" tabindex="-1"></a>      <span class="fu">filter</span>(Installed <span class="sc">==</span> <span class="cn">FALSE</span>)</span>
-<span id="cb3-5"><a href="index.html#cb3-5" tabindex="-1"></a><span class="co"># loop through missing packages and install with pacman::p_install</span></span>
-<span id="cb3-6"><a href="index.html#cb3-6" tabindex="-1"></a>  <span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(missing_packs)) {</span>
-<span id="cb3-7"><a href="index.html#cb3-7" tabindex="-1"></a>        mp <span class="ot">=</span> missing_packs<span class="sc">$</span>Package[i]</span>
-<span id="cb3-8"><a href="index.html#cb3-8" tabindex="-1"></a>        pacman<span class="sc">::</span><span class="fu">p_install</span>(mp) }</span></code></pre></div>
+<span id="cb3-2"><a href="index.html#cb3-2" tabindex="-1"></a>  missing_packs <span class="ot">&lt;-</span> pack_status[pack_status<span class="sc">$</span>Installed <span class="sc">==</span> <span class="cn">FALSE</span>,]</span>
+<span id="cb3-3"><a href="index.html#cb3-3" tabindex="-1"></a><span class="co"># loop through missing packages and install with pacman::p_install</span></span>
+<span id="cb3-4"><a href="index.html#cb3-4" tabindex="-1"></a>  <span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(missing_packs)) {</span>
+<span id="cb3-5"><a href="index.html#cb3-5" tabindex="-1"></a>        pacman<span class="sc">::</span><span class="fu">p_install</span>(missing_packs<span class="sc">$</span>Package[i])</span>
+<span id="cb3-6"><a href="index.html#cb3-6" tabindex="-1"></a>    }</span></code></pre></div>
 <p>You can run the <a href="index.html#PackCheckChunk">Package checking chunk</a> again to make sure everything is there.
 If you get an error and/or there are still packages listed as <code>Installed = FALSE</code>, go through them one by one with the base function <code>install.packages</code>.
 You might have issues with specific dependencies or software version mis-matches (this workflow was compiled with <strong>R</strong> version 4.6.1).</p>
@@ -365,7 +364,13 @@ As said above, the script <em>generally</em> follows the tidyverse style guide�
 <h3><span class="header-section-number">0.2.3</span> R Markdown<a href="index.html#r-markdown" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>You are encouraged—but not required—to generate homework assignments with <a href="https://rmarkdown.rstudio.com/">R markdown</a> (<code>.Rmd</code> –&gt; Word or PDF) prior to submission.
 To learn about or refresh your skills in R markdown, see the <a href="https://rmarkdown.rstudio.com/articles_intro.html">official documentation</a> from the folks at R studio.
-<a href="https://www.introranger.org/post/intro-r-markdown/">This resource from another course that lives online</a> ought to be helpful as well.</p>
+<a href="https://www.introranger.org/post/intro-r-markdown/">This introductory resource from another course that lives online</a> ought to be helpful as well.</p>
+<p>Once you have the basics of R markdown, or have them already, <a href="https://www.introranger.org/post/intermediate-r-markdown/">this post on intermediate R markdown skills</a> will help you prepare your homework submissions.</p>
+<p>If you chose to use R markdown, note that it is a requirement that the document you submit be free of code chunks and non-results output from <strong>R</strong> such as messages and warnings output by packages and functions.
+While you can delete anything that comes through from the rendered Word document prior to submission, you can also take steps to prevent them from coming through in the first place.
+See <a href="https://www.introranger.org/post/intermediate-r-markdown/#add-script-appendix">step one here for a code chunk to silence messages and warnings</a>.</p>
+<p>While code chunks cannot be included in the body of the document, you are welcome (but not required) to provide the <strong>R</strong> script as an Appendix at the end.
+<a href="https://www.introranger.org/post/intermediate-r-markdown/#add-script-appendix">This post explains how to do so</a>.</p>
 </div>
 </div>
 <div id="warning-against-mindless-copy-pasting" class="section level2 hasAnchor" number="0.3">
